@@ -7,10 +7,12 @@ app = Flask(__name__)
 def hello_world():
     return '<H1>Hello World!<H1>'
 
+
 @app.route('/greet')
 @app.route('/greet/<name>')
 def greet(name=""):
     return f"Hello {name}"
+
 
 @app.route('/f/<temperature>')
 def convert_temperature_untis(temperature=0):
@@ -26,6 +28,7 @@ def convert_celsius_to_fahrenheight(temperature):
     """Converts Celsius to Fahrenheit"""
     fahrenheit = temperature * 9.0 / 5 + 32
     return fahrenheit
+
 
 if __name__ == '__main__':
     app.run()
